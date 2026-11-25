@@ -1,4 +1,4 @@
-# factory
+# dispatch
 
 A control plane that takes an issue and returns a pull request, unattended.
 
@@ -23,6 +23,24 @@ Three execution planes were considered:
 **C is the one this repository describes**, because the interesting problems are the ones GitHub
 Actions does not model: why a run ended without a pull request, what to run next when five are
 queued, and how much a change cost.
+
+## Where this sits
+
+The factory is four legs, not one tool. Each one owns one question and does not answer the others:
+
+| Leg | Repo | The question it owns |
+|---|---|---|
+| Platform | `platform` | *What does good look like?* The conventions, the thresholds, the decisions worth recording |
+| Harness | `octospec` | *What is the unit of work, and what blocks it?* Issue → change → tasks → PR, and the gates in between |
+| Dispatch | **this repo** | *Who runs what, when, and how many at once — and what happened?* |
+| Signal | *not built yet* | *What does production say?* Errors, metrics and cost, turned back into the next issue |
+
+Read it as one sentence: **platform decides, octospec judges, dispatch moves, signal reports.**
+No leg implements another's question. Dispatch does not know what a good change looks like;
+octospec does not know what is queued; platform does not know either.
+
+The fourth leg is deliberately unnamed as a design, not as an oversight: it is the loop that
+closes the factory, and it cannot be specified before dispatch produces records worth reading.
 
 ## The shape of it
 
