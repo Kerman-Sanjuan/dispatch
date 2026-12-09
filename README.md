@@ -26,21 +26,27 @@ queued, and how much a change cost.
 
 ## Where this sits
 
-The factory is four legs, not one tool. Each one owns one question and does not answer the others:
+The factory is five verbs, not one tool. Each one owns one question and does not answer the others:
 
 | Leg | Repo | The question it owns |
 |---|---|---|
 | Platform | `platform` | *What does good look like?* The conventions, the thresholds, the decisions worth recording |
 | Harness | `octospec` | *What is the unit of work, and what blocks it?* Issue → change → tasks → PR, and the gates in between |
 | Dispatch | **this repo** | *Who runs what, when, and how many at once — and what happened?* |
-| Signal | *not built yet* | *What does production say?* Errors, metrics and cost, turned back into the next issue |
+| Signal | `signal` | *What is it doing out there, and does it deserve the next change?* |
+| Factory | `factory` | *How does all of it get turned on?* Installs and starts the other four; decides nothing at runtime |
 
-Read it as one sentence: **platform decides, octospec judges, dispatch moves, signal reports.**
+Read it as one sentence: **platform decides, octospec judges, dispatch moves, signal informs,
+factory switches it on.**
+
 No leg implements another's question. Dispatch does not know what a good change looks like;
 octospec does not know what is queued; platform does not know either.
 
-The fourth leg is deliberately unnamed as a design, not as an oversight: it is the loop that
-closes the factory, and it cannot be specified before dispatch produces records worth reading.
+**Factory is a distributor, not a control plane.** Its work is done once the others are running: it
+installs, orders the boot, checks health and stops. If `factory` ever needs state at runtime — a
+queue, a table, a daemon — it has stopped being the door and started being this repository again,
+under a second name. The test is blunt: turn factory off; if the factory still delivers, it was
+assembly. If it does not, it became a critical dependency nobody designed.
 
 ## The shape of it
 
